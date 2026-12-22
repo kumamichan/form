@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>髪カルテ 営業デモ</title>
+<meta name="claude:search" content="美容室向けカウンセリング・提案アプリの営業デモ。お悩み、髪の状態、おうちの習慣を選ぶと、0円ケア、サロンメニュー、ホームケア商品の3段階で提案が出ます。結果のあとに、美容ディーラー向けのアプリ提案画面を開けます。ピンクと濃い栗色の画面（提案画面は青と黄色）に、入力で変わる髪の絵があります。">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1114);--ink:light-dark(#321a20,#f8e9ec);--sub:light-dark(#76565e,#cdaeb5);--pink:light-dark(#f8dde2,#40232b);--line:light-dark(#e6ccd2,#5b3a43);--deep:light-dark(#4a1f2b,#2c151c);--rose:light-dark(#c2304f,#ff8ba0);--on:light-dark(#fff,#2a0f16);--teal:light-dark(#0c6f68,#6fd3c9);--tealbg:light-dark(#d9f0ec,#143834)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;line-height:1.3;margin:0;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(26px,3.6vw,38px);font-weight:900}h2{font-size:clamp(21px,2.6vw,28px)}h3{font-size:18px}
+p{margin:6px 0}small,.s{font-size:14px;color:var(--sub)}a{color:var(--rose)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+input,select{font-size:16px;min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:100%}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--rose)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.w{max-width:1200px;margin:auto;padding-inline:max(16px,3vw)}
+.btn{border:0;border-radius:99px;background:var(--rose);color:var(--on);font-weight:700;padding:10px 26px}
+.btn.g{background:none;color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--deep);color:#fff}
+header .w{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-block:10px}
+header b{font:900 22px "Zen Maru Gothic",sans-serif}header span{font-size:14px;color:#f0cfd6}
+nav{display:flex;margin-left:auto}
+nav button{flex:none;border:0;background:none;color:#f6dce1;padding:8px 14px;border-radius:12px;font-weight:700}
+main{padding-block:22px 60px}
+</style>
+<header><div class="w"><b>髪カルテ</b><span id="who"></span><nav id="nav" aria-label="画面の切り替え"></nav></div></header>
+<style>
+.steps{display:flex;gap:6px;margin:16px 0 20px;padding:0;list-style:none}
+.steps li{flex:1}.steps button{width:100%;border:0;border-top:5px solid var(--line);background:none;padding:6px 0;text-align:left;font-size:14px;color:var(--sub)}
+.steps .on{border-color:var(--rose);color:var(--ink);font-weight:700}.steps .done{border-color:var(--deep)}
+:root[data-theme=dark] .steps .done{border-color:#a3606f}
+
+.toD{margin-top:44px;padding-top:28px;border-top:1px solid var(--line);text-align:center}.toD button{border:0;border-radius:14px;background:#123a5c;color:#fff;font-weight:700;font-size:18px;padding:16px 30px}
+body.dl{--ink:light-dark(#12283a,#e8f2fa);--sub:light-dark(#4d6679,#a9c1d3);--pink:light-dark(#e1eef8,#1a3245);--line:light-dark(#c3d7e6,#35546b);--deep:light-dark(#123a5c,#0c2539);--rose:light-dark(#0a66ad,#7fc4ff);--on:light-dark(#fff,#08233a);--bg:light-dark(#fff,#0c1a26)}
+.dl header span,.dl .out small{color:#cfe3f3}.dl nav button{color:#fff}.dl .out p{border-color:#4f7696}
+.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}.needs button{border:2px solid var(--line);border-radius:12px;background:var(--bg);font-weight:700;padding:12px 8px}
+.needs button[aria-pressed=true]{background:#ffd23f;border-color:#ffd23f;color:#12283a}
+.ans{background:#ffd23f;color:#12283a;border-radius:20px;padding:clamp(18px,2.6vw,30px);margin-top:18px}.ans p{margin-top:0}.ans h2{margin-bottom:16px}.ans .card{color:var(--ink)}.ans .card h3{font-size:23px}
+.go{display:flex;flex-direction:column;gap:6px;text-align:left;border:0;border-radius:16px;background:var(--pink);padding:20px}.go b{font-size:20px}.go i{font-style:normal;font-weight:700;color:var(--rose);margin-top:8px}
+body.dl .chip[aria-pressed=true]{background:#0a66ad!important;border-color:#0a66ad!important;color:#fff!important}
+.duo{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 15px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:#f3bcc7;border-color:#f3bcc7;color:#2c151c}
+@media(prefers-color-scheme:dark){:root:not([data-theme]) .chip[aria-pressed=true]{background:#f3bcc7;color:#2c151c}}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;padding:0;margin-bottom:8px}
+.look{background:var(--pink);border-radius:20px;padding:18px;position:sticky;top:12px}
+.look svg{display:block;width:100%;max-height:330px}
+.look ul{margin:8px 0 0;padding:0;list-style:none}.look li{padding:7px 0;border-top:1px solid var(--line)}
+.warn{background:var(--pink);border:2px solid var(--rose);border-radius:14px;padding:16px;margin:14px 0}
+.foot{margin-top:22px}
+.sec{margin-top:30px;border-radius:20px;padding:clamp(16px,2.4vw,28px);background:var(--pink)}.sec.z{background:var(--tealbg)}
+.sec>header{all:unset;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:14px}
+.sec>header .big{font-size:34px;font-weight:900;color:var(--rose)}.sec.z>header .big{color:var(--teal)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.card{background:var(--bg);border-radius:14px;padding:18px;display:flex;flex-direction:column}
+.card .price{font:900 24px "Zen Maru Gothic",sans-serif}.card dl{margin:10px 0}.card dt{font-size:14px;font-weight:700;color:var(--teal)}.card dt.d{color:var(--rose)}.card dd{margin:0 0 6px}
+.num{font:900 44px/1 "Zen Maru Gothic",sans-serif;color:var(--rose);float:right;margin-left:12px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:auto;padding-top:10px}.seg button{padding:6px 2px;font-size:14px}
+.sum{position:sticky;bottom:10px;background:var(--deep);color:#fff;border-radius:18px;padding:12px 18px;margin-top:24px;justify-content:space-between}
+.sum .big{font-size:22px}
+details{margin:12px 0}summary{cursor:pointer;font-weight:700;padding:10px 0}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.look{position:static;order:-1;display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px;padding:12px}.look svg{height:130px;grid-row:1/4}.look ul{font-size:14px;margin:0}.look li{padding:3px 0}.look .s{grid-column:2}.steps button{font-size:13px}}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0 28px}.kpi div{border-top:4px solid var(--rose);padding-top:8px}.kpi .big{display:block;font-size:30px;font-weight:900}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:14px;color:var(--sub)}th,td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td input{min-width:84px}.scroll{overflow-x:auto}h2.t{margin:36px 0 10px}
+.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end;background:var(--pink);border-radius:14px;padding:16px;margin-top:12px}label{font-size:14px;font-weight:700}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}.bar i{display:block;height:20px;border-radius:5px;background:var(--rose)}
+.out{background:var(--deep);color:#fff;border-radius:20px;padding:26px}.out .big{font-size:clamp(34px,5vw,52px);font-weight:900}.out p{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #855562;padding-top:8px;margin:8px 0}.out small{color:#f0cfd6}
+.app{border:1.5px solid var(--line);border-radius:16px;padding:18px}.app.hit{border-color:var(--rose);background:var(--pink)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 26px;padding:0;list-style:none}.flow li{flex:1 1 150px;background:var(--deep);color:#fff;border-radius:12px;padding:12px 14px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--teal);color:var(--bg);padding:12px 22px;border-radius:99px;font-weight:700;z-index:9;width:max-content;max-width:92vw}
+</style>
+<main class="w" id="main"></main>
+<div id="toast" role="status"></div>
+<script>{
+const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const yen=n=>Math.round(+n||0).toLocaleString('ja-JP')+'円';
+const url=u=>/^https?:\/\//i.test(u||'')?u:'';
+const day=n=>{const d=new Date();d.setDate(d.getDate()-n);return (d.getMonth()+1)+'/'+d.getDate()};
+
+/* ===== 選択肢 ===== */
+const O={
+ worry:[['spread','広がる'],['dry','パサつく'],['tangle','絡まる'],['stiff','硬くてまとまらない'],['wave','うねり・くせ'],['dull','ツヤがない'],['flat','ボリュームが出ない'],['split','枝毛・切れ毛']],
+ goal:[['morning','朝のセットを楽に'],['moist','しっとりまとまる'],['light','さらさら軽い'],['soft','やわらかい手触り']],
+ thick:[['1','細め'],['2','ふつう'],['3','太め']],hard:[['1','やわらかい'],['2','ふつう'],['3','しっかり']],
+ since:[['always','昔からずっと'],['recent','ここ数年で変わった'],['unknown','わからない']],
+ vol:[['1','少なめ'],['2','ふつう'],['3','多め']],curl:[['1','ほぼなし'],['2','少しある'],['3','はっきりある']],
+ dmg:[['1','ほぼなし'],['2','毛先に少し'],['3','中間から毛先'],['4','全体に大きい']],
+ wet:[['1','うるおいあり'],['2','やや乾燥'],['3','乾燥']],
+ hist:[['color','カラー'],['bleach','ブリーチ'],['perm','パーマ'],['str','縮毛矯正']],
+ care:[['scalp','強いかゆみ・赤み・傷・急な抜け毛がある'],['allergy','かぶれ・アレルギーの経験がある']],
+ iron:[['daily','ほぼ毎日'],['some','週に2〜3回'],['no','使わない']],temp:[['lo','150℃以下'],['mid','160〜170℃'],['hi','180℃以上'],['unknown','わからない']],
+ wash:[['foam','泡立ててから'],['direct','直接つけてこする']],towel:[['press','押さえて拭く'],['rub','ゴシゴシこする']],
+ blow:[['soon','すぐ乾かす'],['later','しばらく置く'],['air','自然乾燥']],out:[['yes','毎日使う'],['some','ときどき'],['no','使っていない']]};
+const lab=(k,v)=>O[k].find(o=>o[0]==v)?.[1]||'';
+
+/* ===== お客様サンプル（架空） ===== */
+const base={worry:[],goal:'',thick:'2',hard:'2',since:'unknown',vol:'2',curl:'1',dmg:'1',wet:'1',hist:[],care:[],iron:'no',temp:'unknown',wash:'foam',towel:'press',blow:'soon',out:'no',shampoo:''};
+const CUST=[{no:'本日のお客様',d:{}}];
+
+/* ===== メニュー（金額・時間はサンプル） ===== */
+const MENU0=[
+ {id:'m1',n:'集中うるおいトリートメント',p:3300,min:20,on:1,for:['dry','dull','tangle'],good:'手触りやまとまりの変化を、その日のうちに感じやすい',bad:'効果は永久ではなく、シャンプーのたびに少しずつ落ちていく'},
+ {id:'m2',n:'熱ダメージ集中ケア',p:4400,min:30,on:1,for:['stiff','split'],good:'熱の影響でごわつく部分を、やわらかな手触りに整える',bad:'傷んだ髪そのものが元に戻るわけではない。施術時間が長め'},
+ {id:'m3',n:'くせ・広がりケア',p:8800,min:60,on:1,for:['spread','wave'],good:'広がりがおさまり、毎朝のアイロンの手間を減らしやすい',bad:'時間と費用がかかる。ダメージが大きい髪やブリーチ毛には不向き'},
+ {id:'m4',n:'頭皮すっきりスパ',p:3300,min:20,on:1,for:['flat'],good:'頭皮の皮脂や汚れを落とし、根元をふんわり乾かしやすくする',bad:'髪の量そのものが増えるわけではない。仕上がりには乾かし方も大切'},
+ {id:'m5',n:'枝毛カット',p:1650,min:10,on:1,for:['split'],good:'枝毛を直接取り除けるので、手触りと見た目が整いやすい',bad:'新しい枝毛を防ぐには、おうちでの摩擦・熱対策も必要'}];
+/* ===== 店販：商品名・香り・容量・価格は2026年12月にWebで確認。days（使用日数）はサンプル値 ===== */
+const IC='https://www.cota.co.jp/products/i-care',SB='https://www.cota.co.jp/products/stylingbase';
+const ic=(k,x,sm)=>[{id:'s'+k,n:'コタ アイ ケア シャンプー '+k,p:3080,q:'300mL',days:50,u:IC,on:1,x,sm},{id:'t'+k,n:'コタ アイ ケア トリートメント '+k,p:3410,q:'200g',days:40,u:IC,on:1,x,sm}];
+const ITEM0=[...ic(1,'絡まりやすい髪を、ふんわりサラサラに','ラベンダーブーケ'),...ic(3,'乾燥しがちな髪を、軽やかでうるおいのある髪に','ネロリブーケ'),...ic(5,'パサつきやすい髪を、みずみずしくなめらかに','ジャスミンブーケ'),...ic(7,'硬い髪を、しっとりやわらかに','フルーティーローズブーケ'),...ic(9,'広がりやすい髪を、しっとりまとまりよく','ダマスクローズブーケ'),
+ {id:'B1',n:'コタスタイリング ベース B1',k:'ミスト',p:3630,q:'200mL',x:'軟毛〜普通毛に。ふんわりサラサラの仕上がり'},
+ {id:'B3',n:'コタスタイリング ベース B3',k:'クリーム',p:4400,q:'100g',x:'軟毛〜普通毛に。やわらかでなめらかな仕上がり'},
+ {id:'B5',n:'コタスタイリング ベース B5',k:'クリーム',p:4400,q:'100g',x:'普通毛〜硬毛に。しっとりしなやかな仕上がり'},
+ {id:'B7',n:'コタスタイリング ベース B7',k:'オイル',p:3850,q:'60mL',x:'普通毛〜硬毛に。つややかでまとまりのある仕上がり'},
+ {id:'B7A',n:'コタスタイリング ベース B7 エアー',k:'オイル',p:3850,q:'60mL',x:'軟毛〜普通毛に。軽やかでツヤのある仕上がり'}].map(i=>({days:60,u:SB,on:1,sm:'フローラルブーケ系',...i}));
+
+/* ===== 0円ケア ===== */
+const FREE=[
+ {t:'アイロンの温度を20℃下げる',h:'しっかり乾かしてから、同じ場所は1回だけ通します。',g:'熱の負担を減らせる',b:'くせが強い部分は、少しゆっくり動かす必要がある',f:a=>a.iron!='no'&&a.temp!='lo'?(a.temp=='hi'?9:6)+(a.iron=='daily'?2:0):0},
+ {t:'シャンプーは泡立ててから髪へ',h:'先にお湯で1分ほどすすぎ、手のひらで泡にしてから頭皮を洗います。',g:'髪どうしの摩擦を減らし、枝毛・切れ毛を防ぐ',b:'洗う時間が少し長くなる',f:a=>a.wash=='direct'?8:0},
+ {t:'タオルはこすらず、はさんで押さえる',h:'根元は指の腹でやさしく、毛先はタオルではさみます。',g:'濡れてデリケートな髪を摩擦から守れる',b:'こするより少し時間がかかる',f:a=>a.towel=='rub'?7.5:0},
+ {t:'お風呂上がりは、根元から早めに乾かす',h:'根元、中間、毛先の順に。濡れたまま寝るのは避けます。',g:'寝ぐせや広がりを抑え、朝が楽になる',b:'夜のひと手間が必要',f:a=>a.blow!='soon'?7:0},
+ {t:'根元は、生えぐせと逆の方向から乾かす',h:'分け目と反対側に髪を倒し、根元に風を入れます。',g:'根元がふんわり立ち上がりやすい',b:'慣れるまで少し練習が必要',f:a=>a.worry.includes('flat')?8.5:0},
+ {t:'洗う前に、毛先からブラッシング',h:'毛先、中間、根元の順にほどいてから濡らします。',g:'洗っている間の絡まりを減らせる',b:'お風呂の前に1分必要',f:a=>a.worry.includes('tangle')?8:0},
+ {t:'ドライヤーは上から下へ、20cm離して',h:'髪の流れに沿って風をあて、最後に冷風で整えます。',g:'表面が整い、広がりを抑えてツヤが出やすい',b:'近づけて乾かすより少し時間がかかる',f:a=>3+(a.worry.some(w=>['spread','dull','wave'].includes(w))?3:0)},
+ {t:'トリートメントは毛先だけに',h:'耳から下になじませ、根元にはつけずにすすぎます。',g:'根元が重くなりにくく、傷みやすい毛先に届く',b:'髪が短い方は、つける量の加減が必要',f:a=>a.worry.includes('flat')?6:2}];
+
+/* ===== アプリ一覧：デモURLが決まったら u に入れるとボタンが出ます ===== */
+const APPS=[
+ {n:'カウンセリング・提案',c:['price','item'],x:'髪の状態を一緒に確認し、3段階で提案',l:'いまご覧のアプリです',u:''},
+ {n:'予約管理',c:['time','repeat'],x:'予約とスタッフの空き時間をひと目で確認',l:'次回予約の時に「次回考えたい」内容を確認できます',u:''},
+ {n:'発注管理',c:['time','item'],x:'紙の発注書をスマホやiPadに置き換え',l:'店販が売れた後の発注をスムーズに',u:''},
+ {n:'在庫管理・棚卸し',c:['time','item'],x:'商品の残りと棚卸しをかんたんに記録',l:'おすすめ商品の欠品を防ぎます',u:''},
+ {n:'個人売上管理',c:['price','num'],x:'スタッフごとの売上と店販を見える化',l:'カウンセリングの成果を振り返れます',u:''},
+ {n:'KPI管理',c:['num','repeat'],x:'客数・単価・再来の目標と実績を比較',l:'客単価の伸びを毎月確認できます',u:''},
+ {n:'SNS投稿管理',c:['new'],x:'投稿の予定と内容をまとめて管理',l:'0円ケアを投稿のネタに使えます',u:''}];
+const NEEDS=[['price','客単価を上げたい'],['item','店販を売りたい'],['repeat','再来を増やしたい'],['new','新規を増やしたい'],['time','事務作業を減らしたい'],['num','数字を把握したい']];
+
+/* ===== 状態 ===== */
+const KEY='kamikarte-demo-v1',cp=o=>JSON.parse(JSON.stringify(o));
+const samp=[[1,'033',['dry'],'集中うるおいトリートメント',3300,0,''],[1,'018',['spread'],'',0,3850,'くせ・広がりケア'],[2,'045',['flat'],'頭皮すっきりスパ',3300,0,''],[3,'009',['stiff','dry'],'熱ダメージ集中ケア',4400,3630,''],[4,'022',['wave'],'',0,0,'くせ・広がりケア'],[5,'051',['split'],'枝毛カット',1650,0,''],[6,'037',['dry','dull'],'',0,6490,''],[8,'014',['spread'],'くせ・広がりケア',8800,0,'']];
+let S={};
+const fresh=()=>({view:'talk',step:1,ci:0,a:cp(base),pick:{},rec:null,recs:samp.map(r=>({d:day(r[0]),no:r[1],w:r[2],m:r[3],mp:r[4],ip:r[5],nx:r[6]})),menu:cp(MENU0),item:cp(ITEM0),sim:{guest:80,mr:20,mp:3300,mm:20,ir:10,ip:3410,cost:65},need:'price',dealer:'',salon:'サンプルサロン',seq:1});
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({menu:S.menu,item:S.item,sim:S.sim,dealer:S.dealer,salon:S.salon,seq:S.seq}))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+const toast=t=>{$('toast').innerHTML=`<div class="toast">${esc(t)}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').innerHTML='',2600)};
+
+/* ===== 判定ルール ===== */
+const has=w=>S.a.worry.includes(w);
+function look(){const a=S.a,r=[];
+ if(a.hard=='3')r.push(a.since=='recent'?'熱や乾燥の影響で、本来のやわらかさが出にくくなっている可能性があります':a.since=='always'?'生まれつき、しっかりとしたハリのある髪です':'しっかりとしたハリのある髪です');
+ else r.push(a.thick=='1'?'繊細で、軽やかに動く髪です':a.thick=='3'?'太さがあり、存在感のある髪です':'バランスのよい、扱いやすい太さの髪です');
+ if(a.curl!='1')r.push(a.curl=='3'?'動きが出やすく、やわらかな表情のある髪です':'自然な動きのある髪です');
+ r.push({1:'状態がよく、いまの状態を守るケアが向いています',2:'毛先に少しお疲れが見えます。早めのケアが向いています',3:'中間から毛先に、いたわりが必要なサインがあります',4:'お手入れの変化を感じやすい状態です。やさしいケアを優先しましょう'}[a.dmg]);
+ if(a.wet=='3')r.push('うるおいを補うと、手触りが変わりやすい状態です');return r}
+const byScore=l=>l.filter(x=>x.z>0).sort((x,y)=>y.z-x.z);
+function plan(){const a=S.a,strong=a.dmg=='4'||a.hist.includes('bleach');
+ const free=byScore(FREE.map(f=>({...f,z:f.f(a)}))).slice(0,3);
+ let menus=S.menu.filter(m=>m.on&&!(m.id=='m3'&&strong)).map(m=>{let z=m.for.reduce((s,w)=>s+(has(w)?3:0),0);
+  if(m.own&&z)z+=10;if(m.id=='m2'){if(a.hard=='3'&&a.since=='always')z-=2;if(a.since=='recent'&&a.hard=='3'&&a.iron!='no')z+=3;if(+a.dmg>=3)z+=1}
+  if(m.id=='m4'&&has('flat'))z+=2;if(m.id=='m1'){z+=1;if(a.wet=='3')z+=1}return {...m,z}});
+ menus=byScore(menus).slice(0,2);
+ const n={1:0,3:.5,5:0,7:0,9:0},ad=o=>Object.entries(o).forEach(([k,v])=>n[k]+=v);
+ const W={tangle:{1:3,3:1},dry:{5:3,3:2},stiff:{7:4},spread:{9:4,7:1},wave:{9:2,7:1},dull:{5:2,3:1},split:{5:2,3:1},flat:{1:3,3:1}};a.worry.forEach(w=>ad(W[w]));
+ ad({1:{1:2,3:1,7:-3,9:-3},2:{},3:{7:2,9:1}}[a.thick]);if(a.hard=='3')ad({7:2});if(a.hard=='1')ad({1:1,3:1});if(a.vol=='3')ad({9:1});if(a.wet=='3')ad({5:1});if(a.wet=='2')ad({3:1});
+ ad({light:{1:2,3:1},moist:{9:2,5:1},soft:{7:2},morning:{9:1}}[a.goal]||{});
+ const k=Object.keys(n).sort((x,y)=>n[y]-n[x])[0];
+ const softH=a.thick=='1'||a.hard=='1',hardH=!softH&&(a.thick=='3'||a.hard=='3');
+ const b=hardH?(has('spread')||has('dull')?'B7':'B5'):softH?(has('flat')||a.goal=='light'?'B1':has('dull')?'B7A':'B3'):(a.goal=='moist'||has('spread')?'B5':has('dull')?'B7A':a.goal=='light'?'B1':'B3');
+ const get=i=>S.item.find(x=>x.id==i&&x.on),L=[];
+ S.item.filter(i=>i.own&&i.on&&i.for.some(has)).slice(-1).forEach(i=>L.push(one(i,'お悩みに合わせて、このサロンが登録したおすすめです')));
+ const o=get(b),s=get('s'+k),t=get('t'+k),set=[s,t].filter(Boolean);
+ const ob=o&&one(o,hardH?'しっかりとした髪質に合わせて選びました':softH?'繊細な髪質に合わせて、重くなりにくいものを選びました':'髪質とご希望の仕上がりに合わせて選びました','使う量が多いと重く感じることがある。香りの好みもある');
+ const st=set.length&&{id:'set'+k,n:set.length>1?`コタ アイ ケア ${k} シャンプー＆トリートメント`:set[0].n,num:k,p:set.reduce((x,i)=>x+ +i.p,0),q:set.map(i=>i.q).join('＋'),pd:set.reduce((x,i)=>x+i.p/(i.days||60),0),u:set[0].u,sm:set[0].sm,x:set[0].x,why:'毎日のシャンプーを、お悩みに合うものへ切り替える提案です',bad:'いまのシャンプーがまだ残っている場合は、使い切ってからでも大丈夫。香りの好みもある'};
+ (a.out=='yes'?[st,ob]:[ob,st]).forEach(x=>x&&L.push(x));
+ return {free,menus,items:L.slice(0,2),strong}}
+const one=(i,why,bad)=>({...i,pd:i.p/(i.days||60),why,num:i.id.startsWith('B')?i.id.replace('A',''):'',bad:bad||i.bad||'使い続ける費用がかかる。使用感には好みがある'});
+
+/* ===== 髪の絵 ===== */
+function hair(){const a=S.a,N=64,sp=(has('spread')?70:0)+(a.vol-1)*30+(has('flat')?-34:0),amp=[0,1,6,14][a.curl],dm=+a.dmg-1,sw=[0,1.7,2.6,3.7][a.thick],rn=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5;return x-Math.floor(x)-.5};
+ let p='',g='';for(let i=0;i<N;i++){const u=i/(N-1)-.5,P=[];for(let k=0;k<=10;k++){const t=k/10,wd=46+Math.sin(Math.min(1,t*1.5)*1.57)*(62+sp*.8)-t*t*18;P.push([160+u*wd*(1+(t>.1?.25:0))+Math.sin(k*1.15+i*.18)*amp*t+rn(i,k)*dm*7*t*t,30+t*(290+rn(i,99)*26-Math.abs(u)*50)])}
+  let d=`M${P[0].map(v=>v.toFixed(1))}`;for(let k=1;k<10;k++)d+=`Q${P[k].map(v=>v.toFixed(1))} ${((P[k][0]+P[k+1][0])/2).toFixed(1)},${((P[k][1]+P[k+1][1])/2).toFixed(1)}`;
+  d+=`L${P[10].map(v=>v.toFixed(1))}`;const c=['#4a1f2b','#6b2f3a','#85404a','#5a2632'][i%4],e=P[10];p+=`<path d="${d}" stroke="${c}"/>`;
+  if(dm&&i%(6-dm)==0)p+=`<path d="M${e[0]},${e[1]-2}l${-4-dm},${9+dm*2}M${e[0]},${e[1]-2}l${4+dm},${8+dm*2}" stroke="${c}" stroke-width="1.3"/>`;
+  if(i%3){const m=P[3],n=P[4],h=.25+(i%5)*.12;g+=`<path d="M${m.map(v=>v.toFixed(1))}L${(m[0]+(n[0]-m[0])*h).toFixed(1)},${(m[1]+(n[1]-m[1])*h).toFixed(1)}" stroke="#eba9a6" stroke-width="${sw}"/>`}}
+ return `<svg viewBox="0 0 320 350" role="img" aria-label="入力内容をもとにした髪のイメージ"><g fill="none" stroke-width="${sw+2.4}" stroke-linecap="round">${p}<g opacity="${[.85,.55,.3,.12][dm]}">${g}</g></g><rect x="128" y="20" width="64" height="20" rx="7" fill="#c2304f"/><path d="M136 27h48" stroke="#f08ca0" stroke-width="3" stroke-linecap="round"/></svg>`}
+
+/* ===== 部品 ===== */
+const q=(k,t,multi,note)=>`<fieldset><legend>${t}${note?` <span class="s">${note}</span>`:''}</legend><div class="row">${O[k].map(([v,l])=>`<button type="button" class="chip" id="${k}-${v}" data-a="opt" data-k="${k}" data-v="${v}" data-m="${multi||''}" aria-pressed="${multi?S.a[k].includes(v):S.a[k]==v}">${l}</button>`).join('')}</div></fieldset>`;
+const fld=(id,l,v,t='text',x='')=>`<div><label for="${id}">${l}</label><input id="${id}" type="${t}" value="${esc(v)}" ${x}></div>`;
+const seg=(id,l=['今日やりたい','次回考えたい','今回は見送る'])=>`<div class="seg">${['today','next','no'].map((v,i)=>`<button class="chip" id="p-${id}-${v}" data-a="pick" data-k="${id}" data-v="${v}" aria-pressed="${S.pick[id]==v}">${l[i]}</button>`).join('')}</div>`;
+const talk=t=>`<details><summary>美容師向けのトーク例</summary><p>${t}</p></details>`;
+const next=(b,n,l)=>`<div class="row foot">${b?`<button class="btn g" id="back" data-a="step" data-v="${b}">もどる</button>`:''}<button class="btn" id="fwd" data-a="step" data-v="${n}">${l}</button></div>`;
+
+/* ===== 画面 ===== */
+const V={
+talk(){const c=CUST[S.ci],st=['お悩み','髪の状態','おうちの習慣','ご提案'];
+ return `<ol class="steps">${st.map((t,i)=>`<li><button id="st-${i+1}" data-a="step" data-v="${i+1}" class="${S.step==i+1?'on':S.step>i+1?'done':''}" ${S.step==i+1?'aria-current="step"':''}>${t}</button></li>`).join('')}</ol>${S.step<4?`<div class="duo"><div>${[,s1,s2,s3][S.step](c)}</div><aside class="look">${hair()}<h3>いまの髪の見立て</h3><ul>${look().map(t=>`<li>${t}</li>`).join('')}</ul><span class="s">絵は入力をもとにしたイメージです</span></aside></div>`:S.step==4?s4(c):s5(c)}`},
+salon(){const R=S.recs,n=R.length,mt=R.filter(r=>r.mp>0).length,it=R.filter(r=>r.ip>0).length,sum=R.reduce((s,r)=>s+r.mp+r.ip,0),cnt=O.worry.map(([k,l])=>[l,R.filter(r=>r.w.includes(k)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=cnt[0]?.[1]||1;
+ return `<h1>サロン導入版のサンプル画面</h1><p>カウンセリングの記録と、メニュー・店販の登録がつながっています。価格を変えたり商品を追加したりすると、提案画面にもすぐ反映されます。</p><small>記録はサンプルです。導入版ではスプレッドシートに保存する想定です。</small>
+ <div class="kpi">${[['カウンセリング',n+'件'],['メニュー追加',Math.round(mt/n*100)+'%'],['店販購入',Math.round(it/n*100)+'%'],['追加売上',yen(sum)]].map(x=>`<div>${x[0]}<span class="big">${x[1]}</span></div>`).join('')}</div>
+ <h2>よく出るお悩み</h2>${cnt.map(x=>`<div class="bar"><span>${x[0]}</span><i style="width:${x[1]/mx*100}%"></i><b>${x[1]}件</b></div>`).join('')}
+ <h2 class="t">お客様の記録</h2><div class="scroll"><table style="min-width:640px"><tr><th>日付<th>お客様<th>お悩み<th>追加メニュー<th>店販<th>次回考えたい</tr>${R.map(r=>`<tr><td>${r.d}<td>${/^\d/.test(r.no)?'No.':''}${esc(r.no)}<td>${r.w.map(w=>lab('worry',w)).join('、')||'—'}<td>${r.m?esc(r.m)+'<br>'+yen(r.mp):'—'}<td>${r.ip?yen(r.ip):'—'}<td>${esc(r.nx)||'—'}</tr>`).join('')}</table></div>
+ <h2 class="t">メニュー登録</h2><small>メニュー名・金額・時間はサンプルです。</small><div class="scroll"><table style="min-width:560px"><tr><th>メニュー<th>追加料金（円）<th>時間（分）<th>提案に出す</tr>${S.menu.map((m,i)=>`<tr><td>${esc(m.n)}<br><small>${m.for.map(w=>lab('worry',w)).join('、')}</small><td><input id="mp-${m.id}" data-e="menu" data-i="${i}" data-f="p" type="number" min="0" value="${m.p}" aria-label="${esc(m.n)}の料金"><td><input id="mm-${m.id}" data-e="menu" data-i="${i}" data-f="min" type="number" min="0" value="${m.min}" aria-label="${esc(m.n)}の時間"><td>${onoff('menu',i,m)}</tr>`).join('')}</table></div>
+ <form class="add" id="fm">${fld('fm-n','メニュー名','','text','required maxlength="40"')}${fld('fm-p','追加料金（円）','','number','required min="0"')}${fld('fm-m','時間（分）','','number','required min="0"')}${sel('fm-w')}${fld('fm-g','メリット','','text','required maxlength="80"')}${fld('fm-b','デメリット','','text','required maxlength="80"')}<button class="btn">メニューを追加</button></form>
+ <h2 class="t">店販登録</h2><small>コタ製品の価格は税込で、2026年12月にWebで確認したものです。使用日数はサンプル値です。導入前にディーラーで確認してください。</small><div class="scroll"><table style="min-width:680px"><tr><th>商品<th>価格（円）<th>使用日数<th>商品ページ<th>提案に出す</tr>${S.item.map((m,i)=>`<tr><td>${esc(m.n)}<br><small>${esc(m.q||'')}　${esc(m.x||'')}</small><td><input id="ip-${m.id}" data-e="item" data-i="${i}" data-f="p" type="number" min="0" value="${m.p}" aria-label="${esc(m.n)}の価格"><td><input id="id-${m.id}" data-e="item" data-i="${i}" data-f="days" type="number" min="1" value="${m.days}" aria-label="${esc(m.n)}の使用日数"><td>${url(m.u)?`<a href="${esc(m.u)}" target="_blank" rel="noopener">開く</a>`:'—'}<td>${onoff('item',i,m)}</tr>`).join('')}</table></div>
+ <form class="add" id="fi">${fld('fi-n','商品名','','text','required maxlength="50"')}${fld('fi-p','価格（円）','','number','required min="0"')}${fld('fi-q','容量','','text','maxlength="20"')}${fld('fi-d','使用日数の目安','60','number','required min="1"')}${fld('fi-u','商品URL','','url','placeholder="https://"')}${sel('fi-w')}${fld('fi-x','特徴','','text','required maxlength="80"')}${fld('fi-b','デメリット','','text','required maxlength="80"')}<button class="btn">商品を追加</button></form>
+ <p class="s">商品の効果の書き方には薬機法のルールがあります。登録文は、ディーラーまたはメーカーの確認を通してください。</p>`},
+sim(){const m=S.sim,r=(k,l,mn,mx,st,u)=>`<fieldset><legend><label for="sm-${k}" style="font-size:16px">${l}</label>　<b id="v-${k}">${(+m[k]).toLocaleString()}${u}</b></legend><input type="range" id="sm-${k}" data-s="${k}" data-u="${u}" min="${mn}" max="${mx}" step="${st}" value="${m[k]}"></fieldset>`;
+ return `<h1>売上シミュレーター</h1><p>サロンの数字に合わせて動かしてください。</p><div class="duo"><div>${r('guest','月の来店客数',20,300,5,'人')}${r('mr','メニューを追加する割合',0,60,1,'%')}${r('mp','追加メニューの単価',500,12000,100,'円')}${r('mm','追加メニューの時間',5,90,5,'分')}${r('ir','店販を購入する割合',0,60,1,'%')}${r('ip','店販の単価',500,10000,10,'円')}${r('cost','店販の仕入れ率',30,90,1,'%')}</div><div class="out" id="out" aria-live="polite">${simOut()}</div></div><p class="s">割合と仕入れ率は仮の数字です。結果は試算であり、売上を保証するものではありません。</p>`},
+dealer(){const nd=NEEDS.find(n=>n[0]==S.need),hit=APPS.filter(a=>a.c.includes(S.need)),rest=APPS.filter(a=>!a.c.includes(S.need)),dl=a=>url(a.u)?`<a href="${esc(a.u)}" target="_blank" rel="noopener">デモを開く</a>`:'';
+ return `<h1>美容ディーラーの方へのご提案</h1><p>サロンのお悩みを選ぶと、ご案内できるアプリが表示されます。</p>
+ <h2 class="t">1. サロンのお悩みを選ぶ</h2><div class="needs">${NEEDS.map(([k,l])=>`<button id="nd-${k}" data-a="need" data-v="${k}" aria-pressed="${S.need==k}">${l}</button>`).join('')}</div>
+ <section class="ans" aria-live="polite"><p>「${nd[1]}」サロンには</p><h2>この${hit.length}つのアプリが合います</h2><div class="cards">${hit.map(a=>`<article class="card"><h3>${a.n}</h3><p><b>${a.x}</b></p><p class="s">${a.l}</p>${dl(a)}</article>`).join('')}</div></section>
+ <p class="s" style="margin-top:14px">そのほかにご用意しているアプリ：${rest.map(a=>a.n).join('、')}</p>
+ <h2 class="t">2. サンプルを見る</h2><div class="cards"><button class="go" id="tosalon" data-a="view" data-v="salon"><b>サロン側の画面</b><span>お客様の記録と、メニュー・店販の登録画面</span><i>サンプルを開く →</i></button><button class="go" id="tosim" data-a="view" data-v="sim"><b>売上の目安</b><span>来店客数を入れて、増える売上を試算</span><i>試算を開く →</i></button></div>
+ <h2 class="t">3. 組み合わせると、提案から発注までつながります</h2><ol class="flow">${['カウンセリングで提案','店販が売れる','在庫の減りが分かる','必要な分だけ発注','数字で成果を確認'].map(t=>`<li>${t}</li>`).join('')}</ol><p class="s">アプリどうしの連携は、導入時に設計する構想です。</p>
+ <details><summary>営業担当の方へ：3分デモの進め方と表示設定</summary><ol><li>「単価アップの提案、しづらくないですか？」とお悩みを伺う（30秒）</li><li>オーナーご自身の髪で、お悩みから提案まで進む（1分）</li><li>提案画面で、0円ケアが最初に出ることを伝える（30秒）</li><li>「美容ディーラーの方へのご提案」を開き、サロンのお悩みを選ぶ（30秒）</li><li>「売上の目安」に、そのサロンの客数を入れる（30秒）</li></ol>
+ <div class="add">${fld('set-dealer','ディーラー名',S.dealer,'text','maxlength="30" placeholder="未入力でも使えます"')}${fld('set-salon','サロン名',S.salon,'text','maxlength="30"')}<button class="btn" id="set-ok" data-a="names">表示名を変更</button><button class="btn g" id="reset" data-a="reset">デモを最初の状態に戻す</button></div></details>`}};
+const onoff=(k,i,m)=>`<button class="chip" id="on-${m.id}" data-a="on" data-k="${k}" data-v="${i}" aria-pressed="${!!m.on}">${m.on?'表示中':'非表示'}</button>`;
+const sel=id=>`<div><label for="${id}">合うお悩み</label><select id="${id}">${O.worry.map(w=>`<option value="${w[0]}">${w[1]}</option>`).join('')}</select></div>`;
+function simOut(){const m=S.sim,a=m.guest*m.mr/100,b=m.guest*m.ir/100,ms=a*m.mp,is=b*m.ip,h=a*m.mm/60;return `<small>1か月の売上増（目安）</small><div class="big">＋${yen(ms+is)}</div><p><span>1年間続いた場合</span><b>＋${yen((ms+is)*12)}</b></p><p><span>追加メニュー</span><b>${yen(ms)}</b></p><p><span>店販</span><b>${yen(is)}</b></p><p><span>店販の粗利</span><b>${yen(is*(1-m.cost/100))}</b></p><p><span>客単価の変化</span><b>＋${yen((ms+is)/m.guest)}</b></p><p><span>増える施術時間</span><b>月 ${h.toFixed(1)}時間</b></p><small>一人サロンでは時間の余裕も大切です。施術時間が増えすぎる場合は、短いメニューや店販を中心にすると無理がありません。</small>`}
+const s1=c=>`${c.prev&&c.prev.ago?`<div class="warn" style="border-color:var(--line)"><b>前回（${day(c.prev.ago)}）の続き</b><p>「${c.prev.next}」を次回考えたいとのことでした。</p></div>`:''}<h1 style="margin-bottom:18px">今日は、髪のどんなことが気になりますか？</h1>${q('worry','気になること',3,'3つまで')}${q('goal','どんな髪だとうれしいですか？')}${talk('「髪の状態を一緒に見るシートを始めたんです。おうちでできることもお伝えできるので、少しだけお付き合いいただけますか？」')}${next(0,2,'髪の状態を見る')}`;
+const s2=()=>`<h1 style="margin-bottom:18px">髪の状態を一緒に見ていきましょう</h1>${q('hard','手触り')}${S.a.hard=='3'?q('since','そのしっかり感は、いつからですか？'):''}${q('thick','太さ')}${q('vol','量')}${q('curl','くせ')}${q('dmg','ダメージ')}${q('wet','うるおい')}${q('hist','これまでの施術',9,'あてはまるものすべて')}${q('care','確認しておきたいこと',9,'あてはまる場合だけ')}${talk('「しっかりした髪ですね」とまず良い面を伝えます。昔からの硬さか、熱や乾燥による変化かで合うケアが変わるため、「いつ頃からですか？」と聞いてみてください。')}${next(1,3,'おうちの習慣へ')}`;
+const s3=()=>`<h1 style="margin-bottom:18px">おうちでは、どんなふうにお手入れしていますか？</h1>${q('wash','シャンプーのつけ方')}${q('towel','タオルドライ')}${q('blow','お風呂上がり')}${q('iron','アイロン・コテ')}${S.a.iron!='no'?q('temp','アイロンの温度'):''}${q('out','洗い流さないトリートメント')}<fieldset><legend><label for="shampoo" style="font-size:16px">いま使っているシャンプー</label></legend><input id="shampoo" value="${esc(S.a.shampoo)}" maxlength="50" placeholder="分かる範囲で大丈夫です"></fieldset>${talk('「できていない」と感じさせないことが大切です。「みなさん意外とご存じなくて」と添えると、安心して話してもらえます。')}${next(2,4,'ご提案を見る')}`;
+const stop=()=>`<div class="warn"><h2>今日は、頭皮を休ませることを優先しましょう</h2><p>強いかゆみ・赤み・傷・急な抜け毛がある場合は、皮膚科へのご相談をおすすめします。追加メニューや新しい商品のご提案はお休みします。</p></div>`;
+function s4(c){if(S.a.care.includes('scalp'))return stop()+next(2,5,'結果を見る');if(!S.a.worry.length)return `<div class="warn"><h2>お悩みを1つ以上選んでください</h2><p>選んだ内容をもとに、3段階のご提案を作ります。</p></div>${next(0,1,'お悩みを選ぶ')}`;
+ const P=plan(),t=tot(P);
+ return `<h1>「${S.a.worry.map(w=>lab('worry',w)).join('」「')}」へのご提案</h1><p>まずは0円でできることから。必要なものだけ選んでください。</p>${c.prev&&c.prev.ago?`<p class="s">前回（${day(c.prev.ago)}）と比べて：ダメージ「${lab('dmg',c.prev.dmg)}」→「${lab('dmg',S.a.dmg)}」、うるおい「${lab('wet',c.prev.wet)}」→「${lab('wet',S.a.wet)}」</p>`:''}
+ ${S.a.care.includes('allergy')?'<div class="warn"><b>かぶれ・アレルギーの経験があります。</b>施術や商品をお試しになる前に、成分を一緒に確認しましょう。</div>':''}
+ <section class="sec z"><header><span class="big">0円</span><h2>おうちで今日からできること</h2></header><div class="cards">${P.free.map(f=>`<article class="card"><h3>${f.t}</h3><p>${f.h}</p><dl><dt>メリット</dt><dd>${f.g}</dd><dt class="d">デメリット</dt><dd>${f.b}</dd></dl></article>`).join('')}</div></section>
+ <section class="sec"><header><span class="big">サロンケア</span><h2>お店でできること</h2></header>${P.strong&&(has('spread')||has('wave'))?'<p>髪への負担を考えて、「くせ・広がりケア」は今回のご提案から外しています。</p>':''}<div class="cards">${P.menus.map(m=>`<article class="card"><h3>${esc(m.n)}</h3><div class="price">＋${yen(m.p)}<small>　＋${+m.min}分</small></div><dl><dt>メリット</dt><dd>${esc(m.good)}</dd><dt class="d">デメリット</dt><dd>${esc(m.bad)}</dd></dl>${seg(m.id)}</article>`).join('')||'<p>今回は、追加メニューがなくても大丈夫です。</p>'}</div></section>
+ <section class="sec"><header><span class="big">ホームケア</span><h2>仕上がりを保つために</h2></header>${S.a.shampoo?`<p>いまお使いのシャンプー：${esc(S.a.shampoo)}</p>`:''}<div class="cards">${P.items.map(i=>`<article class="card"><div>${i.num?`<span class="num" aria-hidden="true">${i.num}</span>`:''}<h3>${esc(i.n)}</h3><small>${esc([i.k,i.q].filter(Boolean).join('　'))}</small></div><div class="price">${yen(i.p)}<small>　1日あたり約${Math.round(i.pd)}円</small></div><p>${esc(i.why)}</p><dl><dt>メリット</dt><dd>${esc(i.x)}${i.sm?`（香り：${esc(i.sm)}）`:''}</dd><dt class="d">デメリット</dt><dd>${esc(i.bad)}</dd></dl>${url(i.u)?`<a href="${esc(i.u)}" target="_blank" rel="noopener">商品ページを見る</a>`:''}${seg(i.id,['今日ほしい','次回考えたい','今回は見送る'])}</article>`).join('')}</div><p class="s">1日あたりの金額は、使用日数の目安（サンプル値）で計算しています。</p></section>
+ ${talk('「まずは0円のケアだけでも大丈夫です。もし今日もう少し変化を感じたい場合は、こちらもできますよ」と、選ぶのはお客様という伝え方にします。見送る場合も「また気になったら教えてください」で十分です。')}
+ <div class="sum row"><div>今日の追加<div class="big" id="total">＋${yen(t.p)}<span style="font-size:16px">　＋${t.min}分</span></div></div><button class="btn" id="save" data-a="save">結果を見る</button></div>`}
+function tot(P){const m=P.menus.filter(x=>S.pick[x.id]=='today'),i=P.items.filter(x=>S.pick[x.id]=='today'),s=(l)=>l.reduce((a,x)=>a+ +x.p,0);return {m,i,mp:s(m),ip:s(i),p:s(m)+s(i),min:m.reduce((a,x)=>a+ +x.min,0),nx:[...P.menus,...P.items].filter(x=>S.pick[x.id]=='next')}}
+function memo(){if(S.a.care.includes('scalp'))return `【髪カルテ】${S.salon}\n\n今日は頭皮を休ませることを優先しましょう。\n強いかゆみ・赤みなどの症状は、皮膚科へのご相談をおすすめします。`;
+ const P=plan(),t=tot(P);return `【髪カルテ】${S.salon}\n\n■ おうちでできる0円ケア\n${P.free.map(f=>`・${f.t}\n　${f.h}`).join('\n')}${t.m.length?`\n\n■ 今日の追加メニュー\n${t.m.map(x=>`・${x.n}（${yen(x.p)}）`).join('\n')}`:''}${t.i.length?`\n\n■ 今日のホームケア\n${t.i.map(x=>`・${x.n}（${yen(x.p)}）`).join('\n')}`:''}${t.nx.length?`\n\n■ 次回一緒に考えること\n${t.nx.map(x=>`・${x.n}（${yen(x.p)}）${url(x.u)?'\n　'+x.u:''}`).join('\n')}`:''}\n\n気になることがあれば、いつでもご相談ください。`}
+function s5(){const sc=S.a.care.includes('scalp');if(!S.a.worry.length&&!sc)return s4(CUST[S.ci]);const t=sc?{p:0,min:0,nx:[]}:tot(plan());
+ return `<h1>今日の結果</h1><div class="duo" style="margin-top:14px"><div class="sec z" id="memo" style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0">${esc(memo())}</div><div><div class="out"><small>今日の追加</small><div class="big">＋${yen(t.p)}</div><p><span>追加の時間</span><b>＋${t.min}分</b></p><p><span>次回考えること</span><b>${t.nx.length}件</b></p></div><div class="row foot"><button class="btn" id="copy" data-a="copy">お客様に送る文章をコピー</button><button class="btn g" id="b4" data-a="step" data-v="4">提案にもどる</button><button class="btn g" id="again" data-a="again">はじめからやり直す</button></div></div></div><div class="toD"><button id="todealer" data-a="view" data-v="dealer">美容ディーラーの方へのご提案 →</button></div>`}
+
+/* ===== 描画と操作 ===== */
+function draw(top){const f=document.activeElement?.id,open=[...document.querySelectorAll('main details')].map(d=>d.open);
+ $('who').textContent=(S.salon||'')+(S.dealer?'　／　ご提供：'+S.dealer:'');
+ $('nav').innerHTML=S.view=='talk'?'':`<button id="nv-back" data-a="view" data-v="${S.view=='dealer'?'talk':'dealer'}">← ${S.view=='dealer'?'結果':'ご提案'}にもどる</button>`;
+ document.body.classList.toggle('dl',S.view!='talk');$('main').innerHTML=V[S.view]();
+ if(top)scrollTo(0,0);else document.querySelectorAll('main details').forEach((d,i)=>d.open=!!open[i]);
+ if(f&&$(f))$(f).focus({preventScroll:true})}
+const go=v=>{S.view=v;if(location.hash!='#'+v)history.replaceState(null,'','#'+v);draw(1)};
+const A={
+ view:d=>go(d.v),step(d){if(+d.v>1&&S.step==1&&!S.a.worry.length&&!S.a.care.includes('scalp'))return toast('気になることを1つ以上選んでください');S.step=+d.v;draw(1)},
+ again(){S.a=cp(base);S.pick={};S.rec=null;S.step=1;draw(1)},
+ opt(d){const k=d.k,v=d.v;if(d.m){const l=S.a[k],i=l.indexOf(v);if(i>=0)l.splice(i,1);else if(l.length<+d.m)l.push(v);else return toast('3つまで選べます')}else S.a[k]=v;draw()},
+ pick(d){S.pick[d.k]=S.pick[d.k]==d.v?'':d.v;draw()},
+ save(){const t=tot(plan()),r={d:day(0),no:CUST[S.ci].no,w:[...S.a.worry],m:t.m.map(x=>x.n).join('、'),mp:t.mp,ip:t.ip,nx:t.nx.map(x=>x.n).join('、')};
+  if(S.rec!=null)S.recs[S.recs.length-1-S.rec]=r;else{S.rec=S.recs.length;S.recs.unshift(r)}S.step=5;draw(1)},
+ copy(){const t=memo();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('コピーしました')).catch(()=>{const r=document.createRange();r.selectNodeContents($('memo'));getSelection().removeAllRanges();getSelection().addRange(r);toast('文章を選択しました。長押ししてコピーしてください')})},
+ on(d){const m=S[d.k][+d.v];m.on=m.on?0:1;store();draw()},need(d){S.need=d.v;draw()},
+ names(){S.dealer=$('set-dealer').value.trim();S.salon=$('set-salon').value.trim();store();draw();toast('表示名を変更しました')},
+ reset(){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();go('talk');toast('最初の状態に戻しました')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset)});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id=='shampoo')S.a.shampoo=t.value;
+ if(d.s){S.sim[d.s]=+t.value;$('v-'+d.s).textContent=(+t.value).toLocaleString()+d.u;$('out').innerHTML=simOut();store()}
+ if(d.e){const v=Math.max(d.f=='days'?1:0,+t.value||0);S[d.e][+d.i][d.f]=v;store()}});
+document.addEventListener('submit',e=>{e.preventDefault();const v=i=>$(i).value.trim(),id='own'+S.seq++;
+ if(e.target.id=='fm')S.menu.push({id,own:1,on:1,n:v('fm-n'),p:+v('fm-p'),min:+v('fm-m'),for:[v('fm-w')],good:v('fm-g'),bad:v('fm-b')});
+ else S.item.push({id,own:1,on:1,n:v('fi-n'),p:+v('fi-p'),q:v('fi-q'),days:+v('fi-d')||60,u:url(v('fi-u')),for:[v('fi-w')],x:v('fi-x'),bad:v('fi-b')});
+ store();draw();toast('追加しました。同じお悩みを選ぶと提案に出ます')});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!=S.view)go(h)});
+const start=d=>{S={...fresh(),...load(),...(d&&d.a?d:{})};const h=location.hash.slice(1);if(V[h])S.view=h;draw()};
+const H=window.claude?.hot;H?.snapshot?.(()=>S);H?.ready?H.ready(start):start(H?.data);
+}</script></body></html>
