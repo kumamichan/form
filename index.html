@@ -37,6 +37,12 @@ main{padding-block:22px 60px}
 .steps .on{border-color:var(--rose);color:var(--ink);font-weight:700}.steps .done{border-color:var(--deep)}
 :root[data-theme=dark] .steps .done{border-color:#a3606f}
 
+.mhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:26px 0 12px}.mhead .btn{margin-left:auto}.bcnt b{font-size:24px;color:var(--rose)}
+.mlist{display:grid;gap:10px}.mrow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:16px}.mrow>div:first-child{flex:1 1 300px}.mrow p{margin-bottom:0}.mrow.off>div:first-child{opacity:.55}.mrow.bst{border-color:#e0ac00;background:light-dark(#fff6d6,#3a3212)}
+.mact{display:flex;flex-wrap:wrap;gap:8px}.tag{display:inline-block;background:#ffd23f;color:#12283a;border-radius:99px;font:700 14px/1.5 "Zen Kaku Gothic New",sans-serif;padding:2px 12px;margin-left:10px}
+body.dl .mact .chip[id^=bo-][aria-pressed=true]{background:#ffd23f!important;border-color:#ffd23f!important;color:#12283a!important}
+.edf{border:2px solid var(--rose);border-radius:16px;padding:18px;margin-bottom:10px}.edf fieldset{margin:16px 0}.ef3,.ef2{display:grid;gap:12px;margin-top:12px}@media(min-width:640px){.ef3{grid-template-columns:2fr 1fr 1fr}.ef2{grid-template-columns:1fr 1fr}}
+.rk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rk li{background:var(--bg);border-radius:12px;padding:12px 16px}.rk .s{display:block}.rk .low{background:none;border:1px dashed var(--line)}
 .toD{margin-top:44px;padding-top:28px;border-top:1px solid var(--line);text-align:center}.toD button{border:0;border-radius:14px;background:#123a5c;color:#fff;font-weight:700;font-size:18px;padding:16px 30px}
 body.dl{--ink:light-dark(#12283a,#e8f2fa);--sub:light-dark(#4d6679,#a9c1d3);--pink:light-dark(#e1eef8,#1a3245);--line:light-dark(#c3d7e6,#35546b);--deep:light-dark(#123a5c,#0c2539);--rose:light-dark(#0a66ad,#7fc4ff);--on:light-dark(#fff,#08233a);--bg:light-dark(#fff,#0c1a26)}
 .dl header span,.dl .out small{color:#cfe3f3}.dl nav button{color:#fff}.dl .out p{border-color:#4f7696}
@@ -89,7 +95,7 @@ const day=n=>{const d=new Date();d.setDate(d.getDate()-n);return (d.getMonth()+1
 /* ===== 選択肢 ===== */
 const O={
  worry:[['spread','広がる'],['dry','パサつく'],['tangle','絡まる'],['stiff','硬くてまとまらない'],['wave','うねり・くせ'],['dull','ツヤがない'],['flat','ボリュームが出ない'],['split','枝毛・切れ毛']],
- goal:[['morning','朝のセットを楽に'],['moist','しっとりまとまる'],['light','さらさら軽い'],['soft','やわらかい手触り']],
+ goal:[['morning','朝のセットを楽に'],['moist','しっとりまとまる'],['light','さらさら軽い'],['soft','やわらかい手触り'],['move','動き・カールがほしい']],
  thick:[['1','細め'],['2','ふつう'],['3','太め']],hard:[['1','やわらかい'],['2','ふつう'],['3','しっかり']],
  since:[['always','昔からずっと'],['recent','ここ数年で変わった'],['unknown','わからない']],
  vol:[['1','少なめ'],['2','ふつう'],['3','多め']],curl:[['1','ほぼなし'],['2','少しある'],['3','はっきりある']],
@@ -108,11 +114,21 @@ const CUST=[{no:'本日のお客様',d:{}}];
 
 /* ===== メニュー（金額・時間はサンプル） ===== */
 const MENU0=[
- {id:'m1',n:'集中うるおいトリートメント',p:3300,min:20,on:1,for:['dry','dull','tangle'],good:'手触りやまとまりの変化を、その日のうちに感じやすい',bad:'効果は永久ではなく、シャンプーのたびに少しずつ落ちていく'},
- {id:'m2',n:'熱ダメージ集中ケア',p:4400,min:30,on:1,for:['stiff','split'],good:'熱の影響でごわつく部分を、やわらかな手触りに整える',bad:'傷んだ髪そのものが元に戻るわけではない。施術時間が長め'},
- {id:'m3',n:'くせ・広がりケア',p:8800,min:60,on:1,for:['spread','wave'],good:'広がりがおさまり、毎朝のアイロンの手間を減らしやすい',bad:'時間と費用がかかる。ダメージが大きい髪やブリーチ毛には不向き'},
- {id:'m4',n:'頭皮すっきりスパ',p:3300,min:20,on:1,for:['flat'],good:'頭皮の皮脂や汚れを落とし、根元をふんわり乾かしやすくする',bad:'髪の量そのものが増えるわけではない。仕上がりには乾かし方も大切'},
- {id:'m5',n:'枝毛カット',p:1650,min:10,on:1,for:['split'],good:'枝毛を直接取り除けるので、手触りと見た目が整いやすい',bad:'新しい枝毛を防ぐには、おうちでの摩擦・熱対策も必要'}];
+ {id:'pm',n:'動きを出すパーマ',p:6600,min:60,on:1,boost:1,for:['flat'],goal:['morning','move'],ex:['dmg4','bleach','str'],good:'根元や毛先に動きが出て、朝のセットが楽になりやすい',bad:'髪に負担がかかる。カールは時間とともにゆるやかに落ちていく'},
+ {id:'m1',n:'集中うるおいトリートメント',p:3300,min:20,on:1,boost:0,for:['dry','dull','tangle'],goal:[],ex:[],good:'手触りやまとまりの変化を、その日のうちに感じやすい',bad:'効果は永久ではなく、シャンプーのたびに少しずつ落ちていく'},
+ {id:'m2',n:'熱ダメージ集中ケア',p:4400,min:30,on:1,boost:0,for:['stiff','split'],goal:[],ex:['natural'],good:'熱の影響でごわつく部分を、やわらかな手触りに整える',bad:'傷んだ髪そのものが元に戻るわけではない。施術時間が長め'},
+ {id:'m3',n:'くせ・広がりケア',p:8800,min:60,on:1,boost:0,for:['spread','wave'],goal:[],ex:['dmg4','bleach'],good:'広がりがおさまり、毎朝のアイロンの手間を減らしやすい',bad:'時間と費用がかかる。ダメージが大きい髪やブリーチ毛には不向き'},
+ {id:'m4',n:'頭皮すっきりスパ',p:3300,min:20,on:1,boost:0,for:['flat'],goal:[],ex:[],good:'頭皮の皮脂や汚れを落とし、根元をふんわり乾かしやすくする',bad:'髪の量そのものが増えるわけではない。仕上がりには乾かし方も大切'},
+ {id:'m5',n:'枝毛カット',p:1650,min:10,on:1,boost:0,for:['split'],goal:[],ex:[],good:'枝毛を直接取り除けるので、手触りと見た目が整いやすい',bad:'新しい枝毛を防ぐには、おうちでの摩擦・熱対策も必要'}];
+/* 提案しない条件 */
+const EX=[['dmg3','ダメージが中間から毛先にある',a=>a.dmg=='3'],['dmg4','ダメージが全体に大きい',a=>a.dmg=='4'],['bleach','ブリーチ毛',a=>a.hist.includes('bleach')],['str','縮毛矯正をしている',a=>a.hist.includes('str')],['perm','パーマをかけている',a=>a.hist.includes('perm')],['natural','生まれつきしっかりした髪',a=>a.hard=='3'&&a.since=='always'],['thin','細い髪',a=>a.thick=='1']];
+const BMAX=3,HIT=3,BOOST=2; /* 強化メニューの上限／悩み・仕上がり1つ分の点数／強化の加点 */
+const cp=o=>JSON.parse(JSON.stringify(o)),mig=l=>l.some(m=>!m.ex)?[cp(MENU0[0]),...l.map(m=>({goal:[],ex:[],boost:0,...(({goal,ex})=>({goal,ex}))(MENU0.find(x=>x.id==m.id)||{goal:[],ex:[]}),...m}))]:l;
+/* 候補を絞る → 合う数で点数 → 強化メニューだけ少し加点。同点なら対象を絞ったメニューを先に */
+function rank(a){const all=S.menu.filter(m=>m.on).map(m=>{const w=m.for.filter(x=>a.worry.includes(x)),g=m.goal.includes(a.goal),cnt=w.length+(g?1:0);
+  return {...m,w,g,cnt,ng:EX.filter(e=>m.ex.includes(e[0])&&e[2](a)),z:cnt&&(cnt*HIT+(m.boost?BOOST:0)+Math.max(0,.6-.1*(m.for.length+m.goal.length)))}}).filter(m=>m.cnt);
+ return {ok:all.filter(m=>!m.ng.length).sort((x,y)=>y.z-x.z),ng:all.filter(m=>m.ng.length)}}
+const why=(m,a)=>[m.w.length?m.w.map(x=>`「${lab('worry',x)}」`).join('')+'のお悩み':'',m.g?`「${lab('goal',a.goal)}」というご希望`:''].filter(Boolean).join('と、');
 /* ===== 店販：商品名・香り・容量・価格は2026年12月にWebで確認。days（使用日数）はサンプル値 ===== */
 const IC='https://www.cota.co.jp/products/i-care',SB='https://www.cota.co.jp/products/stylingbase';
 const ic=(k,x,sm)=>[{id:'s'+k,n:'コタ アイ ケア シャンプー '+k,p:3080,q:'300mL',days:50,u:IC,on:1,x,sm},{id:'t'+k,n:'コタ アイ ケア トリートメント '+k,p:3410,q:'200g',days:40,u:IC,on:1,x,sm}];
@@ -146,10 +162,10 @@ const APPS=[
 const NEEDS=[['price','客単価を上げたい'],['item','店販を売りたい'],['repeat','再来を増やしたい'],['new','新規を増やしたい'],['time','事務作業を減らしたい'],['num','数字を把握したい']];
 
 /* ===== 状態 ===== */
-const KEY='kamikarte-demo-v1',cp=o=>JSON.parse(JSON.stringify(o));
+const KEY='kamikarte-demo-v1';
 const samp=[[1,'033',['dry'],'集中うるおいトリートメント',3300,0,''],[1,'018',['spread'],'',0,3850,'くせ・広がりケア'],[2,'045',['flat'],'頭皮すっきりスパ',3300,0,''],[3,'009',['stiff','dry'],'熱ダメージ集中ケア',4400,3630,''],[4,'022',['wave'],'',0,0,'くせ・広がりケア'],[5,'051',['split'],'枝毛カット',1650,0,''],[6,'037',['dry','dull'],'',0,6490,''],[8,'014',['spread'],'くせ・広がりケア',8800,0,'']];
 let S={};
-const fresh=()=>({view:'talk',step:1,ci:0,a:cp(base),pick:{},rec:null,recs:samp.map(r=>({d:day(r[0]),no:r[1],w:r[2],m:r[3],mp:r[4],ip:r[5],nx:r[6]})),menu:cp(MENU0),item:cp(ITEM0),sim:{guest:80,mr:20,mp:3300,mm:20,ir:10,ip:3410,cost:65},need:'price',dealer:'',salon:'サンプルサロン',seq:1});
+const fresh=()=>({view:'talk',step:1,ci:0,a:cp(base),pick:{},rec:null,recs:samp.map(r=>({d:day(r[0]),no:r[1],w:r[2],m:r[3],mp:r[4],ip:r[5],nx:r[6]})),menu:cp(MENU0),item:cp(ITEM0),sim:{guest:80,mr:20,mp:3300,mm:20,ir:10,ip:3410,cost:65},need:'price',dealer:'',salon:'サンプルサロン',seq:1,ed:null,from:'talk',t:{worry:['flat'],goal:''}});
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({menu:S.menu,item:S.item,sim:S.sim,dealer:S.dealer,salon:S.salon,seq:S.seq}))}catch(e){}};
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
 const toast=t=>{$('toast').innerHTML=`<div class="toast">${esc(t)}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').innerHTML='',2600)};
@@ -163,12 +179,9 @@ function look(){const a=S.a,r=[];
  r.push({1:'状態がよく、いまの状態を守るケアが向いています',2:'毛先に少しお疲れが見えます。早めのケアが向いています',3:'中間から毛先に、いたわりが必要なサインがあります',4:'お手入れの変化を感じやすい状態です。やさしいケアを優先しましょう'}[a.dmg]);
  if(a.wet=='3')r.push('うるおいを補うと、手触りが変わりやすい状態です');return r}
 const byScore=l=>l.filter(x=>x.z>0).sort((x,y)=>y.z-x.z);
-function plan(){const a=S.a,strong=a.dmg=='4'||a.hist.includes('bleach');
+function plan(){const a=S.a;
  const free=byScore(FREE.map(f=>({...f,z:f.f(a)}))).slice(0,3);
- let menus=S.menu.filter(m=>m.on&&!(m.id=='m3'&&strong)).map(m=>{let z=m.for.reduce((s,w)=>s+(has(w)?3:0),0);
-  if(m.own&&z)z+=10;if(m.id=='m2'){if(a.hard=='3'&&a.since=='always')z-=2;if(a.since=='recent'&&a.hard=='3'&&a.iron!='no')z+=3;if(+a.dmg>=3)z+=1}
-  if(m.id=='m4'&&has('flat'))z+=2;if(m.id=='m1'){z+=1;if(a.wet=='3')z+=1}return {...m,z}});
- menus=byScore(menus).slice(0,2);
+ const R=rank(a),menus=R.ok.slice(0,2);
  const n={1:0,3:.5,5:0,7:0,9:0},ad=o=>Object.entries(o).forEach(([k,v])=>n[k]+=v);
  const W={tangle:{1:3,3:1},dry:{5:3,3:2},stiff:{7:4},spread:{9:4,7:1},wave:{9:2,7:1},dull:{5:2,3:1},split:{5:2,3:1},flat:{1:3,3:1}};a.worry.forEach(w=>ad(W[w]));
  ad({1:{1:2,3:1,7:-3,9:-3},2:{},3:{7:2,9:1}}[a.thick]);if(a.hard=='3')ad({7:2});if(a.hard=='1')ad({1:1,3:1});if(a.vol=='3')ad({9:1});if(a.wet=='3')ad({5:1});if(a.wet=='2')ad({3:1});
@@ -182,7 +195,7 @@ function plan(){const a=S.a,strong=a.dmg=='4'||a.hist.includes('bleach');
  const ob=o&&one(o,hardH?'しっかりとした髪質に合わせて選びました':softH?'繊細な髪質に合わせて、重くなりにくいものを選びました':'髪質とご希望の仕上がりに合わせて選びました','使う量が多いと重く感じることがある。香りの好みもある');
  const st=set.length&&{id:'set'+k,n:set.length>1?`コタ アイ ケア ${k} シャンプー＆トリートメント`:set[0].n,num:k,p:set.reduce((x,i)=>x+ +i.p,0),q:set.map(i=>i.q).join('＋'),pd:set.reduce((x,i)=>x+i.p/(i.days||60),0),u:set[0].u,sm:set[0].sm,x:set[0].x,why:'毎日のシャンプーを、お悩みに合うものへ切り替える提案です',bad:'いまのシャンプーがまだ残っている場合は、使い切ってからでも大丈夫。香りの好みもある'};
  (a.out=='yes'?[st,ob]:[ob,st]).forEach(x=>x&&L.push(x));
- return {free,menus,items:L.slice(0,2),strong}}
+ return {free,menus,items:L.slice(0,2),ng:R.ng}}
 const one=(i,why,bad)=>({...i,pd:i.p/(i.days||60),why,num:i.id.startsWith('B')?i.id.replace('A',''):'',bad:bad||i.bad||'使い続ける費用がかかる。使用感には好みがある'});
 
 /* ===== 髪の絵 ===== */
@@ -206,15 +219,22 @@ const V={
 talk(){const c=CUST[S.ci],st=['お悩み','髪の状態','おうちの習慣','ご提案'];
  return `<ol class="steps">${st.map((t,i)=>`<li><button id="st-${i+1}" data-a="step" data-v="${i+1}" class="${S.step==i+1?'on':S.step>i+1?'done':''}" ${S.step==i+1?'aria-current="step"':''}>${t}</button></li>`).join('')}</ol>${S.step<4?`<div class="duo"><div>${[,s1,s2,s3][S.step](c)}</div><aside class="look">${hair()}<h3>いまの髪の見立て</h3><ul>${look().map(t=>`<li>${t}</li>`).join('')}</ul><span class="s">絵は入力をもとにしたイメージです</span></aside></div>`:S.step==4?s4(c):s5(c)}`},
 salon(){const R=S.recs,n=R.length,mt=R.filter(r=>r.mp>0).length,it=R.filter(r=>r.ip>0).length,sum=R.reduce((s,r)=>s+r.mp+r.ip,0),cnt=O.worry.map(([k,l])=>[l,R.filter(r=>r.w.includes(k)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=cnt[0]?.[1]||1;
- return `<h1>サロン導入版のサンプル画面</h1><p>カウンセリングの記録と、メニュー・店販の登録がつながっています。価格を変えたり商品を追加したりすると、提案画面にもすぐ反映されます。</p><small>記録はサンプルです。導入版ではスプレッドシートに保存する想定です。</small>
+ return `<h1>サロン導入版のサンプル画面</h1><p>カウンセリングの記録と、メニュー・店販の登録がつながっています。店販の価格やメニューの設定を変えると、提案画面にもすぐ反映されます。</p><small>記録はサンプルです。導入版ではスプレッドシートに保存する想定です。</small>
  <div class="kpi">${[['カウンセリング',n+'件'],['メニュー追加',Math.round(mt/n*100)+'%'],['店販購入',Math.round(it/n*100)+'%'],['追加売上',yen(sum)]].map(x=>`<div>${x[0]}<span class="big">${x[1]}</span></div>`).join('')}</div>
  <h2>よく出るお悩み</h2>${cnt.map(x=>`<div class="bar"><span>${x[0]}</span><i style="width:${x[1]/mx*100}%"></i><b>${x[1]}件</b></div>`).join('')}
  <h2 class="t">お客様の記録</h2><div class="scroll"><table style="min-width:640px"><tr><th>日付<th>お客様<th>お悩み<th>追加メニュー<th>店販<th>次回考えたい</tr>${R.map(r=>`<tr><td>${r.d}<td>${/^\d/.test(r.no)?'No.':''}${esc(r.no)}<td>${r.w.map(w=>lab('worry',w)).join('、')||'—'}<td>${r.m?esc(r.m)+'<br>'+yen(r.mp):'—'}<td>${r.ip?yen(r.ip):'—'}<td>${esc(r.nx)||'—'}</tr>`).join('')}</table></div>
- <h2 class="t">メニュー登録</h2><small>メニュー名・金額・時間はサンプルです。</small><div class="scroll"><table style="min-width:560px"><tr><th>メニュー<th>追加料金（円）<th>時間（分）<th>提案に出す</tr>${S.menu.map((m,i)=>`<tr><td>${esc(m.n)}<br><small>${m.for.map(w=>lab('worry',w)).join('、')}</small><td><input id="mp-${m.id}" data-e="menu" data-i="${i}" data-f="p" type="number" min="0" value="${m.p}" aria-label="${esc(m.n)}の料金"><td><input id="mm-${m.id}" data-e="menu" data-i="${i}" data-f="min" type="number" min="0" value="${m.min}" aria-label="${esc(m.n)}の時間"><td>${onoff('menu',i,m)}</tr>`).join('')}</table></div>
- <form class="add" id="fm">${fld('fm-n','メニュー名','','text','required maxlength="40"')}${fld('fm-p','追加料金（円）','','number','required min="0"')}${fld('fm-m','時間（分）','','number','required min="0"')}${sel('fm-w')}${fld('fm-g','メリット','','text','required maxlength="80"')}${fld('fm-b','デメリット','','text','required maxlength="80"')}<button class="btn">メニューを追加</button></form>
+ <h2 class="t">メニュー設定</h2><div class="cards"><button class="go" id="tomenu" data-a="view" data-v="menu"><b>メニューの登録と強化メニュー</b><span>メニューの追加・編集、力を入れたいメニューの設定</span><i>設定を開く →</i></button></div>
  <h2 class="t">店販登録</h2><small>コタ製品の価格は税込で、2026年12月にWebで確認したものです。使用日数はサンプル値です。導入前にディーラーで確認してください。</small><div class="scroll"><table style="min-width:680px"><tr><th>商品<th>価格（円）<th>使用日数<th>商品ページ<th>提案に出す</tr>${S.item.map((m,i)=>`<tr><td>${esc(m.n)}<br><small>${esc(m.q||'')}　${esc(m.x||'')}</small><td><input id="ip-${m.id}" data-e="item" data-i="${i}" data-f="p" type="number" min="0" value="${m.p}" aria-label="${esc(m.n)}の価格"><td><input id="id-${m.id}" data-e="item" data-i="${i}" data-f="days" type="number" min="1" value="${m.days}" aria-label="${esc(m.n)}の使用日数"><td>${url(m.u)?`<a href="${esc(m.u)}" target="_blank" rel="noopener">開く</a>`:'—'}<td>${onoff('item',i,m)}</tr>`).join('')}</table></div>
  <form class="add" id="fi">${fld('fi-n','商品名','','text','required maxlength="50"')}${fld('fi-p','価格（円）','','number','required min="0"')}${fld('fi-q','容量','','text','maxlength="20"')}${fld('fi-d','使用日数の目安','60','number','required min="1"')}${fld('fi-u','商品URL','','url','placeholder="https://"')}${sel('fi-w')}${fld('fi-x','特徴','','text','required maxlength="80"')}${fld('fi-b','デメリット','','text','required maxlength="80"')}<button class="btn">商品を追加</button></form>
  <p class="s">商品の効果の書き方には薬機法のルールがあります。登録文は、ディーラーまたはメーカーの確認を通してください。</p>`},
+menu(){const bn=S.menu.filter(m=>m.on&&m.boost).length,ta={...cp(base),...S.t},T=rank(ta);
+ return `<h1>メニュー設定</h1><p>メニューを自由に追加・変更できます。力を入れたいメニューは「強化」にすると、条件に合うお客様への提案で上に出やすくなります。</p><small>メニュー名・料金・条件はサンプルです。変更はこの端末のブラウザに保存されます。</small>
+ <div class="mhead"><h2>登録メニュー</h2><span class="bcnt">強化メニュー <b>${bn}</b> / ${BMAX}</span><button class="btn" id="m-new" data-a="edit" data-v="new">メニューを追加</button></div>
+ ${S.ed&&S.ed.id=='new'?edForm():''}<div class="mlist">${S.menu.map((m,i)=>S.ed&&S.ed.id==m.id?edForm():`<article class="mrow ${m.boost&&m.on?'bst':''} ${m.on?'':'off'}"><div><h3>${esc(m.n)}${m.boost&&m.on?'<span class="tag">強化中</span>':''}</h3><b>＋${yen(m.p)}　＋${+m.min}分</b><p class="s">合うお客様：${[...m.for.map(w=>lab('worry',w)),...m.goal.map(g=>lab('goal',g))].join('、')}${m.ex.length?`<br>提案しない：${EX.filter(e=>m.ex.includes(e[0])).map(e=>e[1]).join('、')}`:''}</p></div><div class="mact"><button class="chip" id="bo-${m.id}" data-a="boost" data-v="${i}" aria-pressed="${!!(m.boost&&m.on)}">${m.boost&&m.on?'✓ 強化する':'強化する'}</button>${onoff('menu',i,m)}<button class="chip" id="ed-${m.id}" data-a="edit" data-v="${m.id}">編集</button></div></article>`).join('')}</div>
+ <section class="sec"><header><h2>設定をその場で確認</h2></header><p>お客様の答えを選ぶと、いまの設定での提案順が分かります。</p>
+ <fieldset><legend>気になること <span class="s">3つまで</span></legend><div class="row">${tc('worry')}</div></fieldset><fieldset><legend>なりたい髪</legend><div class="row">${tc('goal')}</div></fieldset>
+ <ol class="rk">${T.ok.map((m,i)=>`<li class="${i<2?'':'low'}"><b>${i+1}位　${esc(m.n)}</b>${m.boost?'<span class="tag">強化中</span>':''}<span class="s">${why(m,ta)}に合う${i<2?'':'（3位以下は画面に出ません）'}</span></li>`).join('')||'<li class="low">合うメニューがありません。答えを選ぶか、メニューの対象を広げてください。</li>'}</ol>
+ <p class="s">強化にしても、お客様の答えに合わないメニューや「提案しない条件」にあてはまるメニューは出ません。また、合う点が1つでも多いメニューがあれば、そちらが上になります。</p></section>`},
 sim(){const m=S.sim,r=(k,l,mn,mx,st,u)=>`<fieldset><legend><label for="sm-${k}" style="font-size:16px">${l}</label>　<b id="v-${k}">${(+m[k]).toLocaleString()}${u}</b></legend><input type="range" id="sm-${k}" data-s="${k}" data-u="${u}" min="${mn}" max="${mx}" step="${st}" value="${m[k]}"></fieldset>`;
  return `<h1>売上シミュレーター</h1><p>サロンの数字に合わせて動かしてください。</p><div class="duo"><div>${r('guest','月の来店客数',20,300,5,'人')}${r('mr','メニューを追加する割合',0,60,1,'%')}${r('mp','追加メニューの単価',500,12000,100,'円')}${r('mm','追加メニューの時間',5,90,5,'分')}${r('ir','店販を購入する割合',0,60,1,'%')}${r('ip','店販の単価',500,10000,10,'円')}${r('cost','店販の仕入れ率',30,90,1,'%')}</div><div class="out" id="out" aria-live="polite">${simOut()}</div></div><p class="s">割合と仕入れ率は仮の数字です。結果は試算であり、売上を保証するものではありません。</p>`},
 dealer(){const nd=NEEDS.find(n=>n[0]==S.need),hit=APPS.filter(a=>a.c.includes(S.need)),rest=APPS.filter(a=>!a.c.includes(S.need)),dl=a=>url(a.u)?`<a href="${esc(a.u)}" target="_blank" rel="noopener">デモを開く</a>`:'';
@@ -222,12 +242,20 @@ dealer(){const nd=NEEDS.find(n=>n[0]==S.need),hit=APPS.filter(a=>a.c.includes(S.
  <h2 class="t">1. サロンのお悩みを選ぶ</h2><div class="needs">${NEEDS.map(([k,l])=>`<button id="nd-${k}" data-a="need" data-v="${k}" aria-pressed="${S.need==k}">${l}</button>`).join('')}</div>
  <section class="ans" aria-live="polite"><p>「${nd[1]}」サロンには</p><h2>この${hit.length}つのアプリが合います</h2><div class="cards">${hit.map(a=>`<article class="card"><h3>${a.n}</h3><p><b>${a.x}</b></p><p class="s">${a.l}</p>${dl(a)}</article>`).join('')}</div></section>
  <p class="s" style="margin-top:14px">そのほかにご用意しているアプリ：${rest.map(a=>a.n).join('、')}</p>
- <h2 class="t">2. サンプルを見る</h2><div class="cards"><button class="go" id="tosalon" data-a="view" data-v="salon"><b>サロン側の画面</b><span>お客様の記録と、メニュー・店販の登録画面</span><i>サンプルを開く →</i></button><button class="go" id="tosim" data-a="view" data-v="sim"><b>売上の目安</b><span>来店客数を入れて、増える売上を試算</span><i>試算を開く →</i></button></div>
+ <h2 class="t">2. サンプルを見る</h2><div class="cards"><button class="go" id="tosalon" data-a="view" data-v="salon"><b>サロン側の画面</b><span>お客様の記録と、店販の登録画面</span><i>サンプルを開く →</i></button><button class="go" id="tomenu" data-a="view" data-v="menu"><b>メニュー設定</b><span>メニューの追加と、力を入れたいメニューの設定</span><i>設定を開く →</i></button><button class="go" id="tosim" data-a="view" data-v="sim"><b>売上の目安</b><span>来店客数を入れて、増える売上を試算</span><i>試算を開く →</i></button></div>
  <h2 class="t">3. 組み合わせると、提案から発注までつながります</h2><ol class="flow">${['カウンセリングで提案','店販が売れる','在庫の減りが分かる','必要な分だけ発注','数字で成果を確認'].map(t=>`<li>${t}</li>`).join('')}</ol><p class="s">アプリどうしの連携は、導入時に設計する構想です。</p>
  <details><summary>営業担当の方へ：3分デモの進め方と表示設定</summary><ol><li>「単価アップの提案、しづらくないですか？」とお悩みを伺う（30秒）</li><li>オーナーご自身の髪で、お悩みから提案まで進む（1分）</li><li>提案画面で、0円ケアが最初に出ることを伝える（30秒）</li><li>「美容ディーラーの方へのご提案」を開き、サロンのお悩みを選ぶ（30秒）</li><li>「売上の目安」に、そのサロンの客数を入れる（30秒）</li></ol>
  <div class="add">${fld('set-dealer','ディーラー名',S.dealer,'text','maxlength="30" placeholder="未入力でも使えます"')}${fld('set-salon','サロン名',S.salon,'text','maxlength="30"')}<button class="btn" id="set-ok" data-a="names">表示名を変更</button><button class="btn g" id="reset" data-a="reset">デモを最初の状態に戻す</button></div></details>`}};
 const onoff=(k,i,m)=>`<button class="chip" id="on-${m.id}" data-a="on" data-k="${k}" data-v="${i}" aria-pressed="${!!m.on}">${m.on?'表示中':'非表示'}</button>`;
 const sel=id=>`<div><label for="${id}">合うお悩み</label><select id="${id}">${O.worry.map(w=>`<option value="${w[0]}">${w[1]}</option>`).join('')}</select></div>`;
+const tc=k=>O[k].map(([v,l])=>`<button type="button" class="chip" id="t-${k}-${v}" data-a="try" data-k="${k}" data-v="${v}" aria-pressed="${S.t[k].includes(v)&&S.t[k]!==''}">${l}</button>`).join('');
+const ec=(k,L)=>`<div class="row">${L.map(o=>`<button type="button" class="chip" id="e-${k}-${o[0]}" data-a="edtag" data-k="${k}" data-v="${o[0]}" aria-pressed="${S.ed[k].includes(o[0])}">${o[1]}</button>`).join('')}</div>`;
+const ef=(k,l,t='text',x='')=>`<div><label for="ef-${k}">${l}</label><input id="ef-${k}" data-d="${k}" type="${t}" value="${esc(S.ed[k])}" ${x}></div>`;
+function edForm(){const e=S.ed;return `<form id="ed" class="edf"><h3>${e.id=='new'?'新しいメニュー':'メニューを編集'}</h3><div class="ef3">${ef('n','メニュー名','text','required maxlength="40"')}${ef('p','追加料金（円）','number','required min="0"')}${ef('min','追加時間（分）','number','required min="0"')}</div><div class="ef2">${ef('good','説明（メリット）','text','required maxlength="80"')}${ef('bad','説明（デメリット）','text','required maxlength="80"')}</div>
+ <fieldset><legend>合うお悩み <span class="s">いくつでも</span></legend>${ec('for',O.worry)}</fieldset><fieldset><legend>合う仕上がり <span class="s">いくつでも</span></legend>${ec('goal',O.goal)}</fieldset><fieldset><legend>提案しない条件 <span class="s">あてはまるお客様には出しません</span></legend>${ec('ex',EX)}</fieldset>
+ <div class="row"><button class="btn" id="ed-save">保存する</button><button type="button" class="btn g" id="ed-x" data-a="edx">やめる</button>${e.id=='new'?'':`<button type="button" class="btn g" id="ed-del" data-a="del" style="margin-left:auto">${e.del?'本当に削除する':'削除'}</button>`}</div></form>`}
+function saveMenu(){const e=S.ed;if(!e.for.length&&!e.goal.length)return toast('合うお悩みか仕上がりを1つ以上選んでください');const m={...e,n:e.n.trim(),p:Math.max(0,+e.p||0),min:Math.max(0,+e.min||0)};delete m.del;if(!m.n)return toast('メニュー名を入力してください');
+ if(m.id=='new'){m.id='own'+S.seq++;S.menu.push(m)}else S.menu=S.menu.map(x=>x.id==m.id?m:x);S.ed=null;store();draw();toast('保存しました')}
 function simOut(){const m=S.sim,a=m.guest*m.mr/100,b=m.guest*m.ir/100,ms=a*m.mp,is=b*m.ip,h=a*m.mm/60;return `<small>1か月の売上増（目安）</small><div class="big">＋${yen(ms+is)}</div><p><span>1年間続いた場合</span><b>＋${yen((ms+is)*12)}</b></p><p><span>追加メニュー</span><b>${yen(ms)}</b></p><p><span>店販</span><b>${yen(is)}</b></p><p><span>店販の粗利</span><b>${yen(is*(1-m.cost/100))}</b></p><p><span>客単価の変化</span><b>＋${yen((ms+is)/m.guest)}</b></p><p><span>増える施術時間</span><b>月 ${h.toFixed(1)}時間</b></p><small>一人サロンでは時間の余裕も大切です。施術時間が増えすぎる場合は、短いメニューや店販を中心にすると無理がありません。</small>`}
 const s1=c=>`${c.prev&&c.prev.ago?`<div class="warn" style="border-color:var(--line)"><b>前回（${day(c.prev.ago)}）の続き</b><p>「${c.prev.next}」を次回考えたいとのことでした。</p></div>`:''}<h1 style="margin-bottom:18px">今日は、髪のどんなことが気になりますか？</h1>${q('worry','気になること',3,'3つまで')}${q('goal','どんな髪だとうれしいですか？')}${talk('「髪の状態を一緒に見るシートを始めたんです。おうちでできることもお伝えできるので、少しだけお付き合いいただけますか？」')}${next(0,2,'髪の状態を見る')}`;
 const s2=()=>`<h1 style="margin-bottom:18px">髪の状態を一緒に見ていきましょう</h1>${q('hard','手触り')}${S.a.hard=='3'?q('since','そのしっかり感は、いつからですか？'):''}${q('thick','太さ')}${q('vol','量')}${q('curl','くせ')}${q('dmg','ダメージ')}${q('wet','うるおい')}${q('hist','これまでの施術',9,'あてはまるものすべて')}${q('care','確認しておきたいこと',9,'あてはまる場合だけ')}${talk('「しっかりした髪ですね」とまず良い面を伝えます。昔からの硬さか、熱や乾燥による変化かで合うケアが変わるため、「いつ頃からですか？」と聞いてみてください。')}${next(1,3,'おうちの習慣へ')}`;
@@ -238,7 +266,7 @@ function s4(c){if(S.a.care.includes('scalp'))return stop()+next(2,5,'結果を�
  return `<h1>「${S.a.worry.map(w=>lab('worry',w)).join('」「')}」へのご提案</h1><p>まずは0円でできることから。必要なものだけ選んでください。</p>${c.prev&&c.prev.ago?`<p class="s">前回（${day(c.prev.ago)}）と比べて：ダメージ「${lab('dmg',c.prev.dmg)}」→「${lab('dmg',S.a.dmg)}」、うるおい「${lab('wet',c.prev.wet)}」→「${lab('wet',S.a.wet)}」</p>`:''}
  ${S.a.care.includes('allergy')?'<div class="warn"><b>かぶれ・アレルギーの経験があります。</b>施術や商品をお試しになる前に、成分を一緒に確認しましょう。</div>':''}
  <section class="sec z"><header><span class="big">0円</span><h2>おうちで今日からできること</h2></header><div class="cards">${P.free.map(f=>`<article class="card"><h3>${f.t}</h3><p>${f.h}</p><dl><dt>メリット</dt><dd>${f.g}</dd><dt class="d">デメリット</dt><dd>${f.b}</dd></dl></article>`).join('')}</div></section>
- <section class="sec"><header><span class="big">サロンケア</span><h2>お店でできること</h2></header>${P.strong&&(has('spread')||has('wave'))?'<p>髪への負担を考えて、「くせ・広がりケア」は今回のご提案から外しています。</p>':''}<div class="cards">${P.menus.map(m=>`<article class="card"><h3>${esc(m.n)}</h3><div class="price">＋${yen(m.p)}<small>　＋${+m.min}分</small></div><dl><dt>メリット</dt><dd>${esc(m.good)}</dd><dt class="d">デメリット</dt><dd>${esc(m.bad)}</dd></dl>${seg(m.id)}</article>`).join('')||'<p>今回は、追加メニューがなくても大丈夫です。</p>'}</div></section>
+ <section class="sec"><header><span class="big">サロンケア</span><h2>お店でできること</h2></header>${P.ng.length?`<p>いまの髪の状態を考えて、「${P.ng.map(m=>esc(m.n)).join('」「')}」は今回のご提案から外しています。</p>`:''}<div class="cards">${P.menus.map(m=>`<article class="card"><h3>${esc(m.n)}</h3><div class="price">＋${yen(m.p)}<small>　＋${+m.min}分</small></div><p>${why(m,S.a)}に合わせたご提案です。</p><dl><dt>メリット</dt><dd>${esc(m.good)}</dd><dt class="d">デメリット</dt><dd>${esc(m.bad)}</dd></dl>${seg(m.id)}</article>`).join('')||'<p>今回は、追加メニューがなくても大丈夫です。</p>'}</div></section>
  <section class="sec"><header><span class="big">ホームケア</span><h2>仕上がりを保つために</h2></header>${S.a.shampoo?`<p>いまお使いのシャンプー：${esc(S.a.shampoo)}</p>`:''}<div class="cards">${P.items.map(i=>`<article class="card"><div>${i.num?`<span class="num" aria-hidden="true">${i.num}</span>`:''}<h3>${esc(i.n)}</h3><small>${esc([i.k,i.q].filter(Boolean).join('　'))}</small></div><div class="price">${yen(i.p)}<small>　1日あたり約${Math.round(i.pd)}円</small></div><p>${esc(i.why)}</p><dl><dt>メリット</dt><dd>${esc(i.x)}${i.sm?`（香り：${esc(i.sm)}）`:''}</dd><dt class="d">デメリット</dt><dd>${esc(i.bad)}</dd></dl>${url(i.u)?`<a href="${esc(i.u)}" target="_blank" rel="noopener">商品ページを見る</a>`:''}${seg(i.id,['今日ほしい','次回考えたい','今回は見送る'])}</article>`).join('')}</div><p class="s">1日あたりの金額は、使用日数の目安（サンプル値）で計算しています。</p></section>
  ${talk('「まずは0円のケアだけでも大丈夫です。もし今日もう少し変化を感じたい場合は、こちらもできますよ」と、選ぶのはお客様という伝え方にします。見送る場合も「また気になったら教えてください」で十分です。')}
  <div class="sum row"><div>今日の追加<div class="big" id="total">＋${yen(t.p)}<span style="font-size:16px">　＋${t.min}分</span></div></div><button class="btn" id="save" data-a="save">結果を見る</button></div>`}
@@ -251,11 +279,11 @@ function s5(){const sc=S.a.care.includes('scalp');if(!S.a.worry.length&&!sc)retu
 /* ===== 描画と操作 ===== */
 function draw(top){const f=document.activeElement?.id,open=[...document.querySelectorAll('main details')].map(d=>d.open);
  $('who').textContent=(S.salon||'')+(S.dealer?'　／　ご提供：'+S.dealer:'');
- $('nav').innerHTML=S.view=='talk'?'':`<button id="nv-back" data-a="view" data-v="${S.view=='dealer'?'talk':'dealer'}">← ${S.view=='dealer'?'結果':'ご提案'}にもどる</button>`;
+ const bk={dealer:['talk','結果'],salon:['dealer','ご提案'],sim:['dealer','ご提案'],menu:[S.from,{talk:'カウンセリング',salon:'サロン側の画面',dealer:'ご提案'}[S.from]]}[S.view];$('nav').innerHTML=bk?`<button id="nv-back" data-a="view" data-v="${bk[0]}">← ${bk[1]}にもどる</button>`:`<button id="nv-set" data-a="view" data-v="menu">メニュー設定</button>`;
  document.body.classList.toggle('dl',S.view!='talk');$('main').innerHTML=V[S.view]();
  if(top)scrollTo(0,0);else document.querySelectorAll('main details').forEach((d,i)=>d.open=!!open[i]);
  if(f&&$(f))$(f).focus({preventScroll:true})}
-const go=v=>{S.view=v;if(location.hash!='#'+v)history.replaceState(null,'','#'+v);draw(1)};
+const go=v=>{if(v=='menu'&&S.view!='menu')S.from=S.view;S.ed=null;S.view=v;if(location.hash!='#'+v)history.replaceState(null,'','#'+v);draw(1)};
 const A={
  view:d=>go(d.v),step(d){if(+d.v>1&&S.step==1&&!S.a.worry.length&&!S.a.care.includes('scalp'))return toast('気になることを1つ以上選んでください');S.step=+d.v;draw(1)},
  again(){S.a=cp(base);S.pick={};S.rec=null;S.step=1;draw(1)},
@@ -264,18 +292,23 @@ const A={
  save(){const t=tot(plan()),r={d:day(0),no:CUST[S.ci].no,w:[...S.a.worry],m:t.m.map(x=>x.n).join('、'),mp:t.mp,ip:t.ip,nx:t.nx.map(x=>x.n).join('、')};
   if(S.rec!=null)S.recs[S.recs.length-1-S.rec]=r;else{S.rec=S.recs.length;S.recs.unshift(r)}S.step=5;draw(1)},
  copy(){const t=memo();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('コピーしました')).catch(()=>{const r=document.createRange();r.selectNodeContents($('memo'));getSelection().removeAllRanges();getSelection().addRange(r);toast('文章を選択しました。長押ししてコピーしてください')})},
- on(d){const m=S[d.k][+d.v];m.on=m.on?0:1;store();draw()},need(d){S.need=d.v;draw()},
+ on(d){const m=S[d.k][+d.v];m.on=m.on?0:1;if(!m.on&&d.k=='menu')m.boost=0;store();draw()},
+ boost(d){const m=S.menu[+d.v];if(!m.boost){if(S.menu.filter(x=>x.on&&x.boost).length>=BMAX)return toast(`強化メニューは${BMAX}つまでです。どれかを外してから選んでください`);m.on=1}m.boost=m.boost?0:1;store();draw()},
+ edit(d){S.ed=d.v=='new'?{id:'new',n:'',p:'',min:'',on:1,boost:0,for:[],goal:[],ex:[],good:'',bad:''}:cp(S.menu.find(m=>m.id==d.v));draw();$('ed').scrollIntoView({block:'center'});$('ef-n').focus({preventScroll:true})},
+ edtag(d){const l=S.ed[d.k],i=l.indexOf(d.v);i<0?l.push(d.v):l.splice(i,1);draw()},edx(){S.ed=null;draw()},
+ del(){if(!S.ed.del){S.ed.del=1;return draw()}S.menu=S.menu.filter(m=>m.id!=S.ed.id);S.ed=null;store();draw();toast('削除しました')},
+ try(d){if(d.k=='goal')S.t.goal=S.t.goal==d.v?'':d.v;else{const l=S.t.worry,i=l.indexOf(d.v);if(i>=0)l.splice(i,1);else if(l.length<3)l.push(d.v);else return toast('3つまで選べます')}draw()},need(d){S.need=d.v;draw()},
  names(){S.dealer=$('set-dealer').value.trim();S.salon=$('set-salon').value.trim();store();draw();toast('表示名を変更しました')},
  reset(){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();go('talk');toast('最初の状態に戻しました')}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset)});
-document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id=='shampoo')S.a.shampoo=t.value;
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id=='shampoo')S.a.shampoo=t.value;if(d.d&&S.ed)S.ed[d.d]=t.value;
  if(d.s){S.sim[d.s]=+t.value;$('v-'+d.s).textContent=(+t.value).toLocaleString()+d.u;$('out').innerHTML=simOut();store()}
  if(d.e){const v=Math.max(d.f=='days'?1:0,+t.value||0);S[d.e][+d.i][d.f]=v;store()}});
-document.addEventListener('submit',e=>{e.preventDefault();const v=i=>$(i).value.trim(),id='own'+S.seq++;
- if(e.target.id=='fm')S.menu.push({id,own:1,on:1,n:v('fm-n'),p:+v('fm-p'),min:+v('fm-m'),for:[v('fm-w')],good:v('fm-g'),bad:v('fm-b')});
- else S.item.push({id,own:1,on:1,n:v('fi-n'),p:+v('fi-p'),q:v('fi-q'),days:+v('fi-d')||60,u:url(v('fi-u')),for:[v('fi-w')],x:v('fi-x'),bad:v('fi-b')});
+document.addEventListener('submit',e=>{e.preventDefault();const v=i=>$(i).value.trim();
+ if(e.target.id=='ed')return saveMenu();if(e.target.id!='fi')return;const id='own'+S.seq++;
+ S.item.push({id,own:1,on:1,n:v('fi-n'),p:+v('fi-p'),q:v('fi-q'),days:+v('fi-d')||60,u:url(v('fi-u')),for:[v('fi-w')],x:v('fi-x'),bad:v('fi-b')});
  store();draw();toast('追加しました。同じお悩みを選ぶと提案に出ます')});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!=S.view)go(h)});
-const start=d=>{S={...fresh(),...load(),...(d&&d.a?d:{})};const h=location.hash.slice(1);if(V[h])S.view=h;draw()};
+const start=d=>{S={...fresh(),...load(),...(d&&d.a?d:{})};S.menu=mig(S.menu);const h=location.hash.slice(1);if(V[h])S.view=h;draw()};
 const H=window.claude?.hot;H?.snapshot?.(()=>S);H?.ready?H.ready(start):start(H?.data);
 }</script></body></html>
